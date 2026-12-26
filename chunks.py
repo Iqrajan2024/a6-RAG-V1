@@ -1,5 +1,6 @@
 from pathlib import Path
 from pypdf import PdfReader
+import json
 
 DOCS_DIR = Path(__file__).parent / "docs"
 
@@ -123,6 +124,14 @@ def create_chunks():
         raise ValueError("No chunks were generated.")
 
     print(f"Total chunks generated: {len(records)}")
+
+    # Save chunks for retrieval and evaluation
+    output_file = Path(__file__).parent / "chunks.json"
+
+    with open(output_file, "w", encoding="utf-8") as file:
+        json.dump(records, file, indent=4, ensure_ascii=False)
+
+    print(f"\nChunks saved successfully to: {output_file}")
 
     return records
 
